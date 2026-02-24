@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <h2>Train Model</h2>
+  <p>
+    This will run the training pipeline on <code>food_adulteration_data.csv</code>,
+    perform hyperparameter tuning, evaluate the model, and save the best model.
+  </p>
+
+  <form method="post">
+    <button type="submit" class="btn primary">Start Training</button>
+  </form>
+
+  <p class="hint">
+    Training may take a few minutes depending on your machine. Check the
+    terminal for detailed logs and metrics.
+  </p>
+</section>
+{% endblock %}
+

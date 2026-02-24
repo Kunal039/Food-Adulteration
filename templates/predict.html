@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card">
+  <h2>Predict Adulterant</h2>
+  <p>Fill in the details of a food product to predict the likely adulterant.</p>
+
+  <form method="post" class="form-grid">
+    <div class="form-group">
+      <label for="product_name">Product Name</label>
+      <select id="product_name" name="product_name" required>
+        <option value="">Select product</option>
+        {% for v in options.product_name %}
+        <option value="{{ v }}">{{ v }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="brand">Brand</label>
+      <select id="brand" name="brand" required>
+        <option value="">Select brand</option>
+        {% for v in options.brand %}
+        <option value="{{ v }}">{{ v }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="">Select category</option>
+        {% for v in options.category %}
+        <option value="{{ v }}">{{ v }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="detection_date">Detection Date</label>
+      <input
+        type="text"
+        id="detection_date"
+        name="detection_date"
+        placeholder="e.g. 05-11-2024"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="detection_method">Detection Method</label>
+      <select id="detection_method" name="detection_method" required>
+        <option value="">Select method</option>
+        {% for v in options.detection_method %}
+        <option value="{{ v }}">{{ v }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="severity">Severity</label>
+      <select id="severity" name="severity" required>
+        <option value="">Select severity</option>
+        {% for v in options.severity %}
+        <option value="{{ v }}">{{ v }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="health_risk">Health Risk</label>
+      <select id="health_risk" name="health_risk" required>
+        <option value="">Select risk</option>
+        {% for v in options.health_risk %}
+        <option value="{{ v }}">{{ v }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="action_taken">Action Taken</label>
+      <select id="action_taken" name="action_taken" required>
+        <option value="">Select action</option>
+        {% for v in options.action_taken %}
+        <option value="{{ v }}">{{ v }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn primary">Predict</button>
+    </div>
+  </form>
+
+  {% if result %}
+  <div class="result">
+    <h3>Prediction</h3>
+    <p>
+      Predicted adulterant:
+      <strong>{{ result.predicted_adulterant }}</strong>
+    </p>
+
+    {% if result.proba %}
+    <h4>Class Probabilities</h4>
+    <ul class="proba-list">
+      {% for item in result.proba %}
+      <li>
+        <span class="label">{{ item.label }}</span>
+        <span class="value">{{ '%.2f'|format(item.probability * 100) }}%</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <h1>Food Adulteration Detection</h1>
+  <p>
+    Train a machine learning model and predict the likely adulterant in food
+    products using your dataset.
+  </p>
+
+  <div class="hero-actions">
+    <a href="{{ url_for('train') }}" class="btn primary">Train / Retrain Model</a>
+    <a
+      href="{{ url_for('predict') }}"
+      class="btn secondary {% if not model_exists %}disabled{% endif %}"
+      {% if not model_exists %}aria-disabled="true"{% endif %}
+      >Predict Adulterant</a
+    >
+  </div>
+
+  {% if not model_exists %}
+  <p class="hint">
+    No trained model found yet. Please train the model first from the "Train
+    Model" page.
+  </p>
+  {% else %}
+  <p class="hint">
+    A trained model is available. You can go directly to the Predict page.
+  </p>
+  {% endif %}
+</section>
+{% endblock %}
+
