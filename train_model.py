@@ -115,7 +115,12 @@ def tune_hyperparameters(model: Pipeline, X_train, y_train) -> Pipeline:
         "clf__gamma": [0.0, 0.1, 0.2],
     }
 
-    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
+    # Ensure we don't ask for more folds than the smallest class size,
+    # otherwise StratifiedKFold will raise an error.
+    class_counts = pd.Series(y_train).value_counts()
+    min_class_count = int(class_counts.min())
+    n_splits = max(2, min(5, min_class_count))
+    cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=RANDOM_STATE)
 
     search = RandomizedSearchCV(
         estimator=model,
